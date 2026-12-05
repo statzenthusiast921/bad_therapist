@@ -71,11 +71,10 @@ class NarcissistTherapist:
         print("--- Initialization te ---")
 
     def _embed_text(self, text: str) -> List[float]:
-        """Encodes text using Pinecone's cloud API instead of local RAM."""
         res = self.pc.inference.embed(
-            model="multilingual-e5-small",            
+            model="llama-text-embed-v2",
             inputs=[text],
-            parameters={"input_type": "query"}
+            parameters={"input_type": "query", "dimension": 384}
         )
         return res[0].values
 
