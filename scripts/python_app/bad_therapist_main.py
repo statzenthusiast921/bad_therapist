@@ -72,9 +72,8 @@ class NarcissistTherapist:
 
     def _embed_text(self, text: str) -> List[float]:
         """Encodes text using Pinecone's cloud API instead of local RAM."""
-        # Using multilingual-e5-small (384 dimensions) to match your existing index
         res = self.pc.inference.embed(
-            model="multilingual-e5-large",            
+            model="multilingual-e5-small",            
             inputs=[text],
             parameters={"input_type": "query"}
         )
